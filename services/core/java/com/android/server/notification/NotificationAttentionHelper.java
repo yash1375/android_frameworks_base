@@ -292,7 +292,9 @@ public final class NotificationAttentionHelper {
         mLineageNotificationLights = new LineageNotificationLights(mContext,
                  new LineageNotificationLights.LedUpdater() {
             public void update() {
-                updateLightsLocked();
+                if (mLineageNotificationLights != null) {
+                    updateLightsLocked();
+                }
             }
         });
 
